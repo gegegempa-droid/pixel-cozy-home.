@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#f5e9d7"><title>PIXEL COZY HOME</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="auth" class="panel auth-panel">
+      <div class="brand-mark">✿</div><h1>PIXEL COZY HOME</h1>
+      <p class="subtitle">a little world to call home</p>
+      <label>Username<input id="username" maxlength="16" autocomplete="username" placeholder="Nama pemain"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></label>
+      <div class="button-row"><button id="loginBtn">Login</button><button id="registerBtn" class="secondary">Daftar</button></div>
+      <p id="authMsg" class="message">Buat akun baru atau masuk untuk bermain.</p>
+    </section>
+
+    <section id="game" class="hidden">
+      <header class="topbar">
+        <div class="brand-small">✿ PIXEL COZY HOME</div>
+        <div class="stats"><span id="playerName">Player</span><span>Lv. <b id="level">1</b></span><span>🪙 <b id="coins">100</b></span><span id="clock">08:00 ☀</span></div>
+      </header>
+      <div class="game-layout">
+        <div class="canvas-wrap">
+          <canvas id="world" width="960" height="600" aria-label="Dunia game"></canvas>
+          <div class="canvas-hint">WASD / tombol panah untuk bergerak • Dekati objek lalu tekan E</div>
+          <div id="touchControls" class="touch-controls">
+            <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+          </div>
+        </div>
+        <aside class="sidebar">
+          <div class="panel compact"><h3>✿ Petualangan</h3><p id="areaName">Cozy Neighborhood</p><div class="xp"><span id="xpBar"></span></div><small id="xpText">0 / 100 EXP</small></div>
+          <div class="panel compact"><h3>Menu</h3>
+            <button class="menu-btn" id="mapBtn">🗺 Peta & Area</button>
+            <button class="menu-btn" id="houseBtn">🏡 Rumahku</button>
+            <button class="menu-btn" id="editBtn">🪑 Edit House</button>
+            <button class="menu-btn" id="shopBtn">🛍 Toko</button>
+            <button class="menu-btn" id="inventoryBtn">🎒 Inventaris</button>
+            <button class="menu-btn" id="emoteBtn">💗 Emote</button>
+            <button class="menu-btn" id="saveBtn">💾 Simpan</button>
+            <button class="menu-btn danger" id="logoutBtn">Keluar</button>
+          </div>
+          <div class="panel compact"><h3>💬 Chat Online</h3><div id="chatLog" class="chat-log"></div><div class="chat-send"><input id="chatInput" maxlength="160" placeholder="Tulis pesan..."><button id="sendChat">➤</button></div><small id="onlineCount">Menghubungkan...</small></div>
+        </aside>
+      </div>
+      <nav class="mobile-nav"><button id="mInteract">E Interaksi</button><button id="mMap">Peta</button><button id="mChat">Chat</button></nav>
+    </section>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">✕</button><div id="modalContent"></div></div></div>
+  <script src="/js/game.js"></script>
+</body></html>
